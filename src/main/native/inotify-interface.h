@@ -22,9 +22,8 @@
 #ifndef INOTIFY_INTERFACE_H
 #define INOTIFY_INTERFACE_H
 
-#include <iostream>
-
 #include <jni.h>
+#include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
@@ -35,13 +34,13 @@
 #include "ch_uetlib_inotify_NativeInotify.h"
 #include "typedefs.h"
 
+// With GCC 13 or newer, <iostream> makes the library require GLIBCXX_3.4.32.
 #ifdef ENABLE_DEBUGGING
 #include <assert.h>
-#endif
-
+#include <iostream>
 using std::cout;
-using std::cerr;
 using std::endl;
+#endif
 
 /* Macro definitions */
 #define max(x,y) ((x) > (y) ? (x) : (y))

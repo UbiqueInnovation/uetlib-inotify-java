@@ -79,7 +79,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *j, void *reserved) {
     return JNI_VERSION_9;
 fail:
     // Failure
-    cerr << __func__ << ": failed to cache global references, this will result in unsatisfied link errors!" << endl;
+    fprintf(stderr, "%s: failed to cache global references, this will result in unsatisfied link errors!\n", __func__);
     return -1;
 }
 

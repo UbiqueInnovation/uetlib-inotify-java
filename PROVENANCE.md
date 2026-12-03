@@ -65,11 +65,10 @@ intentional corrections, not claims about the historical source.
 
 ## Runtime baseline
 
-The current Docker build uses Ubuntu 24.04/GCC 13 and its output requires
-`GLIBCXX_3.4.32`. This is not the historical GCC 7.5 runtime baseline. A production
-release must choose/test the intended minimum Linux/libstdc++ baseline (or provide
-a suitable toolchain image); successful tests in this image do not establish
-compatibility with older distributions or other CPU architectures.
+The native library must load with glibc 2.17 and `GLIBCXX_3.4.19` (Amazon Linux
+2018.03, CentOS 7); `scripts/verify-linux.sh` checks the required symbol versions.
+It therefore does not use `<iostream>` outside of debug builds. The check does not
+establish compatibility with other CPU architectures.
 
 ## Reviewable history
 

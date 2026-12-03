@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.1
+
+- The native library no longer requires `GLIBCXX_3.4.32`, so it loads on systems with an older libstdc++ such as
+  Amazon Linux 2018.03. The Linux verification fails if it needs more than glibc 2.17 or `GLIBCXX_3.4.19`.
+
 ## 3.1.0
 
 - `uetlib-parent` updated to
